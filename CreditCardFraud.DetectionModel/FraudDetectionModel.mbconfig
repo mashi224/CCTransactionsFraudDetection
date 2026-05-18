@@ -1,0 +1,571 @@
+﻿{
+  "Scenario": "Classification",
+  "DataSource": {
+    "Version": 3,
+    "EscapeCharacter": "\"",
+    "ReadMultiLines": false,
+    "KeepDiacritics": false,
+    "KeepPunctuations": false,
+    "AllowQuoting": false,
+    "Type": "TabularFile",
+    "FilePath": "D:\\UC San Diego\\AI Development\\Week 7\\Assignment\\CreditCardFraudDetection\\CreditCardFraud.DetectionModel\\credit_card_fraud_1000.csv",
+    "Delimiter": ",",
+    "DecimalMarker": ".",
+    "HasHeader": true,
+    "ColumnProperties": [
+      {
+        "ColumnName": "TransactionId",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "TransactionAmount",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "HourOfDay",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "MerchantCategory",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "EntryMode",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Country",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "IsInternational",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "CardPresent",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "DaysSinceLastTransaction",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "TransactionCount24h",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "AvgAmount7d",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Fraud",
+        "ColumnPurpose": "Label",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      }
+    ]
+  },
+  "Environment": {
+    "Type": "LocalCPU",
+    "Version": 1
+  },
+  "RunHistory": {
+    "Version": 3,
+    "Type": "Result",
+    "Trials": [
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastForestOva",
+        "Score": 0.50736479195927886,
+        "RuntimeInSeconds": 2.863,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e5 * e7 * e13",
+          "e0": {
+            "OutputColumnNames": [
+              "EntryMode"
+            ],
+            "InputColumnNames": [
+              "EntryMode"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "TransactionId",
+              "TransactionAmount",
+              "HourOfDay",
+              "IsInternational",
+              "CardPresent",
+              "DaysSinceLastTransaction",
+              "TransactionCount24h",
+              "AvgAmount7d"
+            ],
+            "InputColumnNames": [
+              "TransactionId",
+              "TransactionAmount",
+              "HourOfDay",
+              "IsInternational",
+              "CardPresent",
+              "DaysSinceLastTransaction",
+              "TransactionCount24h",
+              "AvgAmount7d"
+            ]
+          },
+          "e13": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e2": {
+            "InputColumnName": "MerchantCategory",
+            "OutputColumnName": "MerchantCategory"
+          },
+          "e3": {
+            "InputColumnName": "Country",
+            "OutputColumnName": "Country"
+          },
+          "e4": {
+            "InputColumnNames": [
+              "EntryMode",
+              "TransactionId",
+              "TransactionAmount",
+              "HourOfDay",
+              "IsInternational",
+              "CardPresent",
+              "DaysSinceLastTransaction",
+              "TransactionCount24h",
+              "AvgAmount7d",
+              "MerchantCategory",
+              "Country"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e5": {
+            "OutputColumnName": "Fraud",
+            "InputColumnName": "Fraud",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e7": {
+            "NumberOfTrees": 4,
+            "NumberOfLeaves": 4,
+            "FeatureFraction": 1.0,
+            "LabelColumnName": "Fraud",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastForestOva",
+        "Score": 0.50736479195927886,
+        "RuntimeInSeconds": 2.774,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e5 * e7 * e13",
+          "e0": {
+            "OutputColumnNames": [
+              "EntryMode"
+            ],
+            "InputColumnNames": [
+              "EntryMode"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "TransactionId",
+              "TransactionAmount",
+              "HourOfDay",
+              "IsInternational",
+              "CardPresent",
+              "DaysSinceLastTransaction",
+              "TransactionCount24h",
+              "AvgAmount7d"
+            ],
+            "InputColumnNames": [
+              "TransactionId",
+              "TransactionAmount",
+              "HourOfDay",
+              "IsInternational",
+              "CardPresent",
+              "DaysSinceLastTransaction",
+              "TransactionCount24h",
+              "AvgAmount7d"
+            ]
+          },
+          "e13": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e2": {
+            "InputColumnName": "MerchantCategory",
+            "OutputColumnName": "MerchantCategory"
+          },
+          "e3": {
+            "InputColumnName": "Country",
+            "OutputColumnName": "Country"
+          },
+          "e4": {
+            "InputColumnNames": [
+              "EntryMode",
+              "TransactionId",
+              "TransactionAmount",
+              "HourOfDay",
+              "IsInternational",
+              "CardPresent",
+              "DaysSinceLastTransaction",
+              "TransactionCount24h",
+              "AvgAmount7d",
+              "MerchantCategory",
+              "Country"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e5": {
+            "OutputColumnName": "Fraud",
+            "InputColumnName": "Fraud",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e7": {
+            "NumberOfTrees": 4,
+            "NumberOfLeaves": 4,
+            "FeatureFraction": 1.0,
+            "LabelColumnName": "Fraud",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastTreeOva",
+        "Score": 0.5,
+        "RuntimeInSeconds": 4.161,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e5 * e6 * e13",
+          "e0": {
+            "OutputColumnNames": [
+              "EntryMode"
+            ],
+            "InputColumnNames": [
+              "EntryMode"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "TransactionId",
+              "TransactionAmount",
+              "HourOfDay",
+              "IsInternational",
+              "CardPresent",
+              "DaysSinceLastTransaction",
+              "TransactionCount24h",
+              "AvgAmount7d"
+            ],
+            "InputColumnNames": [
+              "TransactionId",
+              "TransactionAmount",
+              "HourOfDay",
+              "IsInternational",
+              "CardPresent",
+              "DaysSinceLastTransaction",
+              "TransactionCount24h",
+              "AvgAmount7d"
+            ]
+          },
+          "e13": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e2": {
+            "InputColumnName": "MerchantCategory",
+            "OutputColumnName": "MerchantCategory"
+          },
+          "e3": {
+            "InputColumnName": "Country",
+            "OutputColumnName": "Country"
+          },
+          "e4": {
+            "InputColumnNames": [
+              "EntryMode",
+              "TransactionId",
+              "TransactionAmount",
+              "HourOfDay",
+              "IsInternational",
+              "CardPresent",
+              "DaysSinceLastTransaction",
+              "TransactionCount24h",
+              "AvgAmount7d",
+              "MerchantCategory",
+              "Country"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e5": {
+            "OutputColumnName": "Fraud",
+            "InputColumnName": "Fraud",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e6": {
+            "NumberOfLeaves": 4,
+            "MinimumExampleCountPerLeaf": 20,
+            "NumberOfTrees": 4,
+            "MaximumBinCountPerFeature": 254,
+            "FeatureFraction": 1.0,
+            "LearningRate": 0.099999999999999978,
+            "LabelColumnName": "Fraud",
+            "FeatureColumnName": "Features",
+            "DiskTranspose": false
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "LightGbmMulti",
+        "Score": 0.5,
+        "RuntimeInSeconds": 0.346,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e5 * e8 * e13",
+          "e0": {
+            "OutputColumnNames": [
+              "EntryMode"
+            ],
+            "InputColumnNames": [
+              "EntryMode"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "TransactionId",
+              "TransactionAmount",
+              "HourOfDay",
+              "IsInternational",
+              "CardPresent",
+              "DaysSinceLastTransaction",
+              "TransactionCount24h",
+              "AvgAmount7d"
+            ],
+            "InputColumnNames": [
+              "TransactionId",
+              "TransactionAmount",
+              "HourOfDay",
+              "IsInternational",
+              "CardPresent",
+              "DaysSinceLastTransaction",
+              "TransactionCount24h",
+              "AvgAmount7d"
+            ]
+          },
+          "e13": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e2": {
+            "InputColumnName": "MerchantCategory",
+            "OutputColumnName": "MerchantCategory"
+          },
+          "e3": {
+            "InputColumnName": "Country",
+            "OutputColumnName": "Country"
+          },
+          "e4": {
+            "InputColumnNames": [
+              "EntryMode",
+              "TransactionId",
+              "TransactionAmount",
+              "HourOfDay",
+              "IsInternational",
+              "CardPresent",
+              "DaysSinceLastTransaction",
+              "TransactionCount24h",
+              "AvgAmount7d",
+              "MerchantCategory",
+              "Country"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e5": {
+            "OutputColumnName": "Fraud",
+            "InputColumnName": "Fraud",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e8": {
+            "NumberOfLeaves": 4,
+            "MinimumExampleCountPerLeaf": 20,
+            "LearningRate": 0.79541232399774675,
+            "NumberOfTrees": 4,
+            "SubsampleFraction": 0.19723642818948003,
+            "MaximumBinCountPerFeature": 279,
+            "FeatureFraction": 0.98611152808128788,
+            "L1Regularization": 7.0321550245850567E-10,
+            "L2Regularization": 0.99999977667298645,
+            "LabelColumnName": "Fraud",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastTreeOva",
+        "Score": 0.5,
+        "RuntimeInSeconds": 2.663,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e5 * e6 * e13",
+          "e0": {
+            "OutputColumnNames": [
+              "EntryMode"
+            ],
+            "InputColumnNames": [
+              "EntryMode"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "TransactionId",
+              "TransactionAmount",
+              "HourOfDay",
+              "IsInternational",
+              "CardPresent",
+              "DaysSinceLastTransaction",
+              "TransactionCount24h",
+              "AvgAmount7d"
+            ],
+            "InputColumnNames": [
+              "TransactionId",
+              "TransactionAmount",
+              "HourOfDay",
+              "IsInternational",
+              "CardPresent",
+              "DaysSinceLastTransaction",
+              "TransactionCount24h",
+              "AvgAmount7d"
+            ]
+          },
+          "e13": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e2": {
+            "InputColumnName": "MerchantCategory",
+            "OutputColumnName": "MerchantCategory"
+          },
+          "e3": {
+            "InputColumnName": "Country",
+            "OutputColumnName": "Country"
+          },
+          "e4": {
+            "InputColumnNames": [
+              "EntryMode",
+              "TransactionId",
+              "TransactionAmount",
+              "HourOfDay",
+              "IsInternational",
+              "CardPresent",
+              "DaysSinceLastTransaction",
+              "TransactionCount24h",
+              "AvgAmount7d",
+              "MerchantCategory",
+              "Country"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e5": {
+            "OutputColumnName": "Fraud",
+            "InputColumnName": "Fraud",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e6": {
+            "NumberOfLeaves": 5,
+            "MinimumExampleCountPerLeaf": 23,
+            "NumberOfTrees": 4,
+            "MaximumBinCountPerFeature": 239,
+            "FeatureFraction": 0.99999999,
+            "LearningRate": 0.20596580448703647,
+            "LabelColumnName": "Fraud",
+            "FeatureColumnName": "Features",
+            "DiskTranspose": false
+          }
+        }
+      }
+    ],
+    "Estimators": {
+      "e0": "OneHotEncoding",
+      "e1": "ReplaceMissingValues",
+      "e2": "FeaturizeText",
+      "e3": "FeaturizeText",
+      "e4": "Concatenate",
+      "e5": "MapValueToKey",
+      "e6": "FastTreeOva",
+      "e7": "FastForestOva",
+      "e8": "LightGbmMulti",
+      "e9": "LbfgsLogisticRegressionOva",
+      "e10": "LbfgsMaximumEntropyMulti",
+      "e11": "SdcaMaximumEntropyMulti",
+      "e12": "SdcaLogisticRegressionOva",
+      "e13": "MapKeyToValue"
+    },
+    "Schema": "e0 * e1 * e2 * e3 * e4 * e5 * (e6 + e7 + e8 + e9 + e10 + e11 + e12) * e13",
+    "MetricName": "MacroAccuracy",
+    "ModelFilePath": "D:\\UC San Diego\\AI Development\\Week 7\\Assignment\\CreditCardFraudDetection\\CreditCardFraud.DetectionModel\\FraudDetectionModel.mlnet"
+  },
+  "Type": "TrainingConfig",
+  "Version": 5,
+  "TrainingOption": {
+    "Version": 2,
+    "Subsampling": false,
+    "Type": "ClassificationTrainingOption",
+    "TrainingTime": 60,
+    "LabelColumn": "Fraud",
+    "ValidationOption": {
+      "Version": 0,
+      "Type": "CrossValidationValidationOption",
+      "NumberOfFolds": 5
+    }
+  }
+}

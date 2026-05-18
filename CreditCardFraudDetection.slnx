@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CreditCardFraud.DetectionModel/CreditCardFraud.DetectionModel.csproj" />
+  <Project Path="DetectionModel_Consumer/DetectionModel_Consumer.csproj" />
+</Solution>
